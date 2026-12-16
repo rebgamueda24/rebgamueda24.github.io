@@ -371,3 +371,10 @@ footer a {
 .overlay-card.s4 { background-image: url("images/services/Workflow & Documentation Infographic.png"); }
 .overlay-card.s5 { background-image: url("images/services/Content & Social Operations Infographic.png"); }
 .overlay-card.s6 { background-image: url("images/services/QA & Configuration Testing Poster.png"); }
+
+.portrait-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
