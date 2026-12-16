@@ -345,10 +345,29 @@ footer a {
   z-index: 2;
 }
 
-/* Future Image Slots (Upload matching .png files to images/ later) */
-.service-box.s1 { background-image: url("images/service-1.png"); }
-.service-box.s2 { background-image: url("images/service-2.png"); }
-.service-box.s3 { background-image: url("images/service-3.png"); }
-.service-box.s4 { background-image: url("images/service-4.png"); }
-.service-box.s5 { background-image: url("images/service-5.png"); }
-.service-box.s6 { background-image: url("images/service-6.png"); }
+/* Background Image & Contrast Overlay for Services Grid Cards */
+.overlay-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #222222;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  z-index: 0;
+}
+
+.overlay-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: -1;
+}
+
+/* Future Image Slots (Drop matching .png files into images/ later) */
+.overlay-card.s1 { background-image: url("images/service-1.png"); }
+.overlay-card.s2 { background-image: url("images/service-2.png"); }
+.overlay-card.s3 { background-image: url("images/service-3.png"); }
+.overlay-card.s4 { background-image: url("images/service-4.png"); }
+.overlay-card.s5 { background-image: url("images/service-5.png"); }
+.overlay-card.s6 { background-image: url("images/service-6.png"); }
