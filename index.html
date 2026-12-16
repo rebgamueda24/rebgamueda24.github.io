@@ -23,28 +23,61 @@
 
   <main>
     <section id="portfolio">
-      <h2>Selected Work &amp; Case Studies</h2>
+      <h2>Selected Work</h2>
       <div class="grid">
-        <a href="project-1.html" class="card">
-          <div class="card-thumb">Case Study 01</div>
-          <div class="card-title">Platform Transition &amp; Incident Triage</div>
-          <div class="card-meta">System Administration · Root-Cause Analysis</div>
+        <!-- Card 1: Tuteecamp (Opens Scrollable Image Popup) -->
+        <a href="#" class="card" onclick="openLightbox('images/tuteecamp.jpg', 'Tuteecamp'); return false;">
+          <div class="card-thumb">
+            <img src="images/tuteecamp.jpg" alt="Tuteecamp" />
+          </div>
+          <div class="card-title">Tuteecamp</div>
+          <div class="card-meta">Click to view full page</div>
         </a>
 
-        <a href="#" class="card">
-          <div class="card-thumb">Project 02</div>
-          <div class="card-title">Client Website &amp; LMS Architecture</div>
-          <div class="card-meta">Web Management · Documentation</div>
+        <!-- Card 2: IPS I Learning Academy (Opens Scrollable Image Popup) -->
+        <a href="#" class="card" onclick="openLightbox('images/ips.jpg', 'IPS I Learning Academy'); return false;">
+          <div class="card-thumb">
+            <img src="images/ips.jpg" alt="IPS I Learning Academy" />
+          </div>
+          <div class="card-title">IPS I Learning Academy</div>
+          <div class="card-meta">Click to view full page</div>
         </a>
 
-        <a href="#" class="card">
-          <div class="card-thumb">Project 03</div>
-          <div class="card-title">Minimalist Portfolio &amp; Static Site</div>
-          <div class="card-meta">HTML · CSS · GitHub Pages</div>
+        <!-- Card 3: e-Schole (Opens Scrollable Image Popup) -->
+        <a href="#" class="card" onclick="openLightbox('images/eschole.jpg', 'e-Schole'); return false;">
+          <div class="card-thumb">
+            <img src="images/eschole.jpg" alt="e-Schole" />
+          </div>
+          <div class="card-title">e-Schole</div>
+          <div class="card-meta">Click to view full page</div>
+        </a>
+
+        <!-- Card 4: 80Pro.com (Opens Scrollable Image Popup) -->
+        <a href="#" class="card" onclick="openLightbox('images/80pro.jpg', '80Pro.com'); return false;">
+          <div class="card-thumb">
+            <img src="images/80pro.jpg" alt="80Pro.com" />
+          </div>
+          <div class="card-title">80Pro.com</div>
+          <div class="card-meta">Click to view full page</div>
+        </a>
+
+        <!-- Card 5: Test Page (Links to test.html) -->
+        <a href="test.html" class="card">
+          <div class="card-thumb">Test Page</div>
+          <div class="card-title">Test Page</div>
+          <div class="card-meta">Opens standalone page</div>
         </a>
       </div>
     </section>
   </main>
+
+  <!-- Scrollable Full-Page Image Popup -->
+  <div id="lightbox" class="lightbox-modal" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">×</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
 
   <footer>
     <span>© 2026 Rowen Gamueda</span>
@@ -52,5 +85,33 @@
       <a href="https://github.com/rebgamueda24" target="_blank">GitHub</a>
     </div>
   </footer>
+
+  <script>
+    function openLightbox(imgSrc, altText) {
+      const modal = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = imgSrc;
+      img.alt = altText;
+      modal.scrollTop = 0;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+        const modal = document.getElementById('lightbox');
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('lightbox');
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
 </body>
 </html>
