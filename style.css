@@ -1,0 +1,146 @@
+/* Base typography and minimalist white canvas */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1a1a1a;
+  background-color: #ffffff;
+  line-height: 1.6;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* Minimalio-style Top Navigation: Brand on left, links on right */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 48px;
+}
+
+.site-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #1a1a1a;
+}
+
+nav a {
+  margin-left: 24px;
+  text-decoration: none;
+  color: #666666;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: #1a1a1a;
+}
+
+/* Centered Minimalio Intro Box */
+.intro-banner {
+  background-color: #f7f6f2;
+  text-align: center;
+  padding: 36px 24px;
+  margin-bottom: 56px;
+}
+
+.intro-banner h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.intro-banner p {
+  color: #555555;
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+/* Section Headings */
+section {
+  margin-bottom: 64px;
+}
+
+section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #1a1a1a;
+}
+
+/* 3-Column Portfolio Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888888;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  transition: opacity 0.2s ease;
+}
+
+.card:hover .card-thumb {
+  opacity: 0.85;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.card-meta {
+  font-size: 0.85rem;
+  color: #777777;
+  margin-top: 2px;
+}
+
+/* Responsive layout for tablets and phones */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  nav a {
+    margin: 0 12px;
+  }
+}
+
+footer {
+  border-top: 1px solid #eeeeee;
+  padding-top: 24px;
+  font-size: 0.85rem;
+  color: #777777;
+  display: flex;
+  justify-content: space-between;
+}
+
+footer a {
+  color: #1a1a1a;
+  text-decoration: none;
+}
