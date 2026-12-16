@@ -1,5 +1,9 @@
-/* Base typography and minimalist white canvas */
-* {
+/* ==========================================================================
+   1. Base Reset & Typography
+   ========================================================================== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -15,7 +19,20 @@ body {
   padding: 40px 24px;
 }
 
-/* Minimalio-style Top Navigation: Brand on left, links on right */
+section {
+  margin-bottom: 64px;
+}
+
+section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #1a1a1a;
+}
+
+/* ==========================================================================
+   2. Header & Navigation
+   ========================================================================== */
 header {
   display: flex;
   justify-content: space-between;
@@ -42,7 +59,9 @@ nav a:hover {
   color: #1a1a1a;
 }
 
-/* Centered Minimalio Intro Box */
+/* ==========================================================================
+   3. Intro Banner & Portfolio Grid
+   ========================================================================== */
 .intro-banner {
   background-color: #f7f6f2;
   text-align: center;
@@ -63,19 +82,6 @@ nav a:hover {
   font-size: 0.95rem;
 }
 
-/* Section Headings */
-section {
-  margin-bottom: 64px;
-}
-
-section h2 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 24px;
-  color: #1a1a1a;
-}
-
-/* 3-Column Portfolio Grid */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -98,6 +104,7 @@ section h2 {
   color: #888888;
   font-size: 0.85rem;
   margin-bottom: 12px;
+  overflow: hidden;
   transition: opacity 0.2s ease;
 }
 
@@ -105,7 +112,6 @@ section h2 {
   opacity: 0.85;
 }
 
-/* Align top of tall website screenshots in the grid thumbnails */
 .card-thumb img {
   width: 100%;
   height: 100%;
@@ -126,7 +132,9 @@ section h2 {
   margin-top: 2px;
 }
 
-/* Services Page: Card with centered overlay text & hover reveal */
+/* ==========================================================================
+   4. Services Page
+   ========================================================================== */
 .overlay-card {
   position: relative;
   overflow: hidden;
@@ -171,15 +179,30 @@ section h2 {
   opacity: 0;
 }
 
-/* Services Page Background Images */
-.overlay-card.s1 { background-image: url("images/services/Website & CMS Management Workspace.png"); }
-.overlay-card.s2 { background-image: url("images/services/Technical Support & Triage Workflow.png"); }
-.overlay-card.s3 { background-image: url("images/services/LMS Platform Setup Workflow.png"); }
-.overlay-card.s4 { background-image: url("images/services/Workflow & Documentation Infographic.png"); }
-.overlay-card.s5 { background-image: url("images/services/Content & Social Operations Infographic.png"); }
-.overlay-card.s6 { background-image: url("images/services/QA & Configuration Testing Poster.png"); }
+.overlay-card.s1 {
+  background-image: url("images/services/Website & CMS Management Workspace.png");
+}
 
-/* Services Page: Horizontal bordered list rows */
+.overlay-card.s2 {
+  background-image: url("images/services/Technical Support & Triage Workflow.png");
+}
+
+.overlay-card.s3 {
+  background-image: url("images/services/LMS Platform Setup Workflow.png");
+}
+
+.overlay-card.s4 {
+  background-image: url("images/services/Workflow & Documentation Infographic.png");
+}
+
+.overlay-card.s5 {
+  background-image: url("images/services/Content & Social Operations Infographic.png");
+}
+
+.overlay-card.s6 {
+  background-image: url("images/services/QA & Configuration Testing Poster.png");
+}
+
 .service-list {
   margin-top: 48px;
 }
@@ -205,7 +228,9 @@ section h2 {
   font-size: 0.92rem;
 }
 
-/* About Page: 2-Column Split & FAQs */
+/* ==========================================================================
+   5. About Page & FAQs
+   ========================================================================== */
 .about-split {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
@@ -276,7 +301,9 @@ section h2 {
   color: #555555;
 }
 
-/* Scrollable Image Lightbox Modal */
+/* ==========================================================================
+   6. Scrollable Lightbox Modal
+   ========================================================================== */
 .lightbox-modal {
   display: none;
   position: fixed;
@@ -323,21 +350,9 @@ section h2 {
   z-index: 1001;
 }
 
-/* Responsive layout for tablets and phones */
-@media (max-width: 768px) {
-  .grid,
-  .about-split {
-    grid-template-columns: 1fr;
-  }
-  header {
-    flex-direction: column;
-    gap: 16px;
-  }
-  nav a {
-    margin: 0 12px;
-  }
-}
-
+/* ==========================================================================
+   7. Footer & Responsive Breakpoints
+   ========================================================================== */
 footer {
   border-top: 1px solid #eeeeee;
   padding-top: 24px;
@@ -345,6 +360,7 @@ footer {
   color: #777777;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 footer a {
@@ -363,7 +379,6 @@ footer a {
   align-items: center;
   gap: 6px;
   color: #666666;
-  text-decoration: none;
   transition: color 0.2s ease;
 }
 
@@ -376,4 +391,26 @@ footer a {
   height: 15px;
   fill: currentColor;
   flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .grid,
+  .about-split {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  nav a {
+    margin: 0 12px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
 }
