@@ -41,10 +41,12 @@ header {
 }
 
 .site-title {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-family: "Pacifico", Georgia, cursive;
+  font-size: 1.65rem;
+  font-weight: 400;
   text-decoration: none;
   color: #1a1a1a;
+  line-height: 1.1;
 }
 
 nav a {
