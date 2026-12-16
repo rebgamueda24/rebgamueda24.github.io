@@ -318,3 +318,37 @@ footer a {
 .lightbox-content img + img {
   margin-top: 24px;
 }
+/* Service Box Background & Contrast Overlay (Keep Existing Size) */
+.service-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  background-color: #222222;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.service-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+.service-box > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Future Image Slots (Upload matching .png files to images/ later) */
+.service-box.s1 { background-image: url("images/service-1.png"); }
+.service-box.s2 { background-image: url("images/service-2.png"); }
+.service-box.s3 { background-image: url("images/service-3.png"); }
+.service-box.s4 { background-image: url("images/service-4.png"); }
+.service-box.s5 { background-image: url("images/service-5.png"); }
+.service-box.s6 { background-image: url("images/service-6.png"); }
