@@ -144,3 +144,121 @@ footer a {
   color: #1a1a1a;
   text-decoration: none;
 }
+
+/* Services Page: Card with centered overlay text */
+.overlay-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: #2c2c2c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.overlay-card:hover {
+  background-color: #444444;
+}
+
+/* Services Page: Horizontal bordered list rows */
+.service-list {
+  margin-top: 48px;
+}
+
+.service-item {
+  border-bottom: 1px solid #dddddd;
+  padding: 24px 0;
+}
+
+.service-item:first-of-type {
+  border-top: 1px solid #dddddd;
+}
+
+.service-item h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.service-item ul {
+  margin-left: 20px;
+  color: #555555;
+  font-size: 0.92rem;
+}
+
+/* About Page: 2-Column Split & FAQs */
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 64px;
+}
+
+.portrait-box {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888888;
+  font-size: 0.85rem;
+}
+
+.about-facts {
+  list-style: none;
+  margin-bottom: 28px;
+  font-size: 0.92rem;
+  color: #444444;
+}
+
+.about-facts li {
+  margin-bottom: 8px;
+}
+
+.about-bio p {
+  margin-bottom: 16px;
+  color: #333333;
+  font-size: 0.95rem;
+}
+
+.faq-section {
+  max-width: 720px;
+  margin: 0 auto 64px auto;
+}
+
+.faq-section h2 {
+  text-align: center;
+  font-size: 1.35rem;
+  margin-bottom: 32px;
+}
+
+.faq-item {
+  margin-bottom: 24px;
+}
+
+.faq-item h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.faq-item p {
+  font-size: 0.92rem;
+  color: #555555;
+}
+
+@media (max-width: 768px) {
+  .about-split {
+    grid-template-columns: 1fr;
+  }
+}
