@@ -314,3 +314,7 @@ footer a {
   object-position: top;
   display: block;
 }
+
+.lightbox-content img + img {
+  margin-top: 24px;
+}
