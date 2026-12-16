@@ -365,9 +365,9 @@ footer a {
 }
 
 /* Future Image Slots (Drop matching .png files into images/ later) */
-.overlay-card.s1 { background-image: url("images/service-1.png"); }
-.overlay-card.s2 { background-image: url("images/service-2.png"); }
-.overlay-card.s3 { background-image: url("images/service-3.png"); }
-.overlay-card.s4 { background-image: url("images/service-4.png"); }
-.overlay-card.s5 { background-image: url("images/service-5.png"); }
-.overlay-card.s6 { background-image: url("images/service-6.png"); }
+.overlay-card.s1 { background-image: url("images/services/Website & CMS Management Workspace.png"); }
+.overlay-card.s2 { background-image: url("images/services/Technical Support & Triage Workflow"); }
+.overlay-card.s3 { background-image: url("images/services/LMS Platform Setup Workflow"); }
+.overlay-card.s4 { background-image: url("images/services/Workflow & Documentation Infographic.png"); }
+.overlay-card.s5 { background-image: url("images/services/Content & Social Operations Infographic.png"); }
+.overlay-card.s6 { background-image: url("images/services/QA & Configuration Testing Poster.png"); }
