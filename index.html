@@ -28,25 +28,25 @@
         <!-- Card 1: Tuteecamp -->
         <a href="#" class="card" onclick="openLightbox(['images/port/tuteecamp-1.png', 'images/port/tuteecamp-2.png', 'images/port/tuteecamp-3.png', 'images/port/tuteecamp-4.png', 'images/port/tuteecamp-5.png'], 'Tuteecamp'); return false;">
           <div class="card-thumb">
-            <img src="images/tuteecamp-1.png" alt="Tuteecamp" />
+            <img src="images/port/tuteecamp-1.png" alt="Tuteecamp" />
           </div>
           <div class="card-title">Tuteecamp</div>
-          <div class="card-meta">Click to view full page</div>
+          <div class="card-meta">Click to view pages (5)</div>
         </a>
 
-<!-- Card 2: IPS I Learning Academy (Opens 3 Images Stacked Vertically) -->
-<a href="#" class="card" onclick="openLightbox(['images/port/ips-1.png', 'images/port/ips-2.png', 'images/port/ips-3.png', 'images/port/ips-4.png'], 'IPS I Learning Academy'); return false;">
-  <div class="card-thumb">
-    <img src="images/ips-1.png" alt="IPS I Learning Academy" />
-  </div>
-  <div class="card-title">IPS I Learning Academy</div>
-  <div class="card-meta">Click to view pages (3)</div>
-</a>
+        <!-- Card 2: IPS I Learning Academy -->
+        <a href="#" class="card" onclick="openLightbox(['images/port/ips-1.png', 'images/port/ips-2.png', 'images/port/ips-3.png', 'images/port/ips-4.png'], 'IPS I Learning Academy'); return false;">
+          <div class="card-thumb">
+            <img src="images/port/ips-1.png" alt="IPS I Learning Academy" />
+          </div>
+          <div class="card-title">IPS I Learning Academy</div>
+          <div class="card-meta">Click to view pages (4)</div>
+        </a>
 
         <!-- Card 3: e-Schole -->
         <a href="#" class="card" onclick="openLightbox('images/port/e-schole.png', 'e-Schole'); return false;">
           <div class="card-thumb">
-            <img src="images/e-schole.png" alt="e-Schole" />
+            <img src="images/port/e-schole.png" alt="e-Schole" />
           </div>
           <div class="card-title">e-Schole</div>
           <div class="card-meta">Click to view full page</div>
@@ -55,7 +55,7 @@
         <!-- Card 4: 80Pro.com -->
         <a href="#" class="card" onclick="openLightbox('images/port/80pro.png', '80Pro.com'); return false;">
           <div class="card-thumb">
-            <img src="images/80pro.png" alt="80Pro.com" />
+            <img src="images/port/80pro.png" alt="80Pro.com" />
           </div>
           <div class="card-title">80Pro.com</div>
           <div class="card-meta">Click to view full page</div>
@@ -74,9 +74,7 @@
   <!-- Scrollable Full-Page Image Popup -->
   <div id="lightbox" class="lightbox-modal" onclick="closeLightbox(event)">
     <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">×</button>
-    <div class="lightbox-content">
-      <img id="lightbox-img" src="" alt="" />
-    </div>
+    <div class="lightbox-content"></div>
   </div>
 
   <footer>
@@ -92,41 +90,75 @@
     </div>
   </footer>
 
-<script>
-  function openLightbox(sources, altText) {
-    const modal = document.getElementById('lightbox');
-    const container = document.querySelector('.lightbox-content');
-    const imageList = Array.isArray(sources) ? sources : [sources];
+  <script>
+    let lightboxObserver = null;
 
-    container.innerHTML = '';
+    function openLightbox(sources, altText) {
+      const modal = document.getElementById('lightbox');
+      const container = document.querySelector('.lightbox-content');
+      const imageList = Array.isArray(sources) ? sources : [sources];
 
-    imageList.forEach(function (src, index) {
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = imageList.length > 1 ? `${altText} (${index + 1})` : altText;
-      container.appendChild(img);
+      if (lightboxObserver) {
+        lightboxObserver.disconnect();
+      }
+
+      container.innerHTML = '';
+
+      lightboxObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+              lightboxObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          root: modal,
+          threshold: 0.08
+        }
+      );
+
+      imageList.forEach(function (src, index) {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = imageList.length > 1 ? `${altText} (${index + 1})` : altText;
+        img.style.transition = 'transform 0.35s ease, opacity 0.35s ease';
+        img.style.opacity = index === 0 ? '1' : '0.35';
+        img.style.transform = index === 0 ? 'translateY(0)' : 'translateY(24px)';
+        container.appendChild(img);
+
+        if (index > 0) {
+          lightboxObserver.observe(img);
+        }
+      });
+
+      modal.scrollTop = 0;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideLightbox() {
+      const modal = document.getElementById('lightbox');
+      if (lightboxObserver) {
+        lightboxObserver.disconnect();
+      }
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+        hideLightbox();
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        hideLightbox();
+      }
     });
-
-    modal.scrollTop = 0;
-    modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox(event) {
-    if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
-      const modal = document.getElementById('lightbox');
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      const modal = document.getElementById('lightbox');
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  });
-</script>
+  </script>
 </body>
 </html>
